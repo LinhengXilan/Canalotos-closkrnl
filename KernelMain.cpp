@@ -1,11 +1,13 @@
 /**
  * @file KernelMain.cpp
  * @author LinhengXilan
- * @version 0.0.0.2
- * @date 2026-12-13
+ * @version 0.0.0.3
+ * @date 2026-12-14
  */
 
-int KernelMain()
+#include <BootInfo.h>
+
+int KernelMain(const BootInfo* bootInfo)
 {
 	while (true)
 	{
