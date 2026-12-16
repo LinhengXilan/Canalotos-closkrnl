@@ -20,10 +20,10 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="BootInfo.h">
+    <ClInclude Include="Include\Types.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="Types.h">
+    <ClInclude Include="Include\Boot\BootInfo.h">
       <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>
