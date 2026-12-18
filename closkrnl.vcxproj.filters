@@ -26,5 +26,11 @@
     <ClInclude Include="Include\Boot\BootInfo.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="Include\Version.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Cpu.h">
+      <Filter>源文件</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

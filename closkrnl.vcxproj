@@ -153,11 +153,13 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Include\Cpu.h" />
     <ClCompile Include="KernelMain.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Include\Boot\BootInfo.h" />
     <ClInclude Include="Include\Types.h" />
+    <ClInclude Include="Include\Version.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
