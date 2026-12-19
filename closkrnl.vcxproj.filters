@@ -18,6 +18,12 @@
     <ClCompile Include="KernelMain.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="Graphics\FrameBuffer.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Library\string.cpp">
+      <Filter>头文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Include\Types.h">
@@ -31,6 +37,13 @@
     </ClInclude>
     <ClInclude Include="Include\Cpu.h">
       <Filter>源文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Graphics\FrameBuffer.h" />
+    <ClInclude Include="Include\Library\string.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Library\stddef.h">
+      <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

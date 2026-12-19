@@ -154,12 +154,21 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="Include\Cpu.h" />
+    <ClCompile Include="Graphics\FrameBuffer.cpp" />
     <ClCompile Include="KernelMain.cpp" />
+    <ClCompile Include="Library\string.cpp">
+      <WholeProgramOptimization Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</WholeProgramOptimization>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Include\Boot\BootInfo.h" />
+    <ClInclude Include="Include\Library\stddef.h" />
+    <ClInclude Include="Include\Library\string.h" />
     <ClInclude Include="Include\Types.h" />
     <ClInclude Include="Include\Version.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Include\Graphics\FrameBuffer.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

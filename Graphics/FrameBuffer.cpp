@@ -1,0 +1,81 @@
+/**
+ * @file Graphics/FrameBuffer.cpp
+ * @author LinhengXilan
+ * @version 0.0.0.6
+ * @date 2026-12-19
+ */
+
+#include <Graphics/FrameBuffer.h>
+
+void FrameBuffer::Initialize(const GraphicsInfo& graphics)
+{
+	mFrameBuffer = reinterpret_cast<uint32*>(graphics.frameBufferBase);
+	mWidth = graphics.width;
+	mHeight = graphics.height;
+	mStride = graphics.stride;
+	mFormat = graphics.format;
+}
+
+void FrameBuffer::Clear(uint32 rgb)
+{
+	for (uint32 y = 0; y < mHeight; y++)
+	{
+		uint32* row = mFrameBuffer + y * mStride;
+		for (uint32 x = 0; x < mWidth; x++)
+		{
+			row[x] = RgbToPixel(rgb);
+		}
+	}
+}
+
+void FrameBuffer::DrawPixel(uint32 x, uint32 y, uint32 rgb)
+{
+	if (x >= mWidth || y >= mHeight)
+	{
+		return;
+	}
+
+	mFrameBuffer[y * mStride + x] = RgbToPixel(rgb);
+}
+
+void FrameBuffer::DrawRect(uint32 x, uint32 y, uint32 width, uint32 height, uint32 rgb)
+{
+	if (x >= mWidth || y >= mHeight)
+	{
+		return;
+	}
+
+	if (width - x > mWidth)
+	{
+		width = mWidth - x;
+	}
+	if (height - y > mHeight)
+	{
+		height = mHeight - y;
+	}
+
+	const uint32 pixel = RgbToPixel(rgb);
+	for (uint32 i = 0; i < height; i++)
+	{
+		for (uint32 j = 0; j < width; j++)
+		{
+			uint32* row = mFrameBuffer + (y + i) * mStride;
+			row[x + j] = pixel;
+		}
+	}
+}
+
+/* vvv private vvv */
+
+uint32 FrameBuffer::RgbToPixel(uint32 rgb) const
+{
+	switch (mFormat)
+	{
+	case PixelFormat::PixelBlueGreenRedReserved8BitPerColor:
+		return rgb;
+	case PixelFormat::PixelRedGreenBlueReserved8BitPerColor:
+		return ((rgb & 0x000000FF) << 16) | (rgb & 0x0000FF00) | ((rgb & 0x00FF0000) >> 16);
+	default:
+		return rgb;
+	}
+}

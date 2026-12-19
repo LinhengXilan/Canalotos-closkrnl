@@ -1,8 +1,8 @@
 /**
  * @file Include/Cpu.h
  * @author LinhengXilan
- * @version 0.0.0.5
- * @date 2026-12-18
+ * @version 0.0.0.6
+ * @date 2026-12-19
  */
 
 #ifndef __CPU_H__
@@ -20,7 +20,7 @@ namespace
 	#pragma intrinsic(_enable)
 }
 
-void DisableInterrupt() { _disable(); }
-void EnableInterrupt() { _disable(); }
+inline void DisableInterrupt() { _disable(); }
+inline void EnableInterrupt() { _enable(); }
 
 #endif
