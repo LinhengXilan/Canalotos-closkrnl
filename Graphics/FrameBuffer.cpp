@@ -1,7 +1,7 @@
 /**
  * @file Graphics/FrameBuffer.cpp
  * @author LinhengXilan
- * @version 0.0.0.7
+ * @version 0.0.0.8
  * @date 2026-12-20
  */
 
@@ -15,6 +15,16 @@ void FrameBuffer::Initialize(const GraphicsInfo& graphics)
 	mHeight = graphics.height;
 	mStride = graphics.stride;
 	mFormat = graphics.format;
+}
+
+uint32 FrameBuffer::GetWidth() const
+{
+	return mWidth;
+}
+
+uint32 FrameBuffer::GetHeight() const
+{
+	return mHeight;
 }
 
 void FrameBuffer::Clear(uint32 rgb)
@@ -89,6 +99,24 @@ void FrameBuffer::DrawChar(uint32 x, uint32 y, char8 c, uint32 foreground, uint3
 				break;
 			}
 			row[dx] = byte & (0x80u >> j) ? foreColor : backColor;
+		}
+	}
+}
+
+void FrameBuffer::ScrollUp(uint32 height)
+{
+	if (height > mHeight)
+	{
+		return;
+	}
+
+	for (uint32 y = height; y < mHeight; y++)
+	{
+		uint32* destination = mFrameBuffer + (y - height) * mStride;
+		uint32* source = mFrameBuffer + y * mStride;
+		for (uint32 x = 0; x < mWidth; x++)
+		{
+			destination[x] = source[x];
 		}
 	}
 }

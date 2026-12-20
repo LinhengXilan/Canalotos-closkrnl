@@ -154,6 +154,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="Include\Cpu.h" />
+    <ClCompile Include="Graphics\TextConsole.cpp" />
     <ClCompile Include="Font8x16.cpp" />
     <ClCompile Include="Graphics\FrameBuffer.cpp" />
     <ClCompile Include="KernelMain.cpp" />
@@ -164,6 +165,7 @@
   <ItemGroup>
     <ClInclude Include="Include\Boot\BootInfo.h" />
     <ClInclude Include="Include\Font.h" />
+    <ClInclude Include="Include\Graphics\TextConsole.h" />
     <ClInclude Include="Include\Library\stddef.h" />
     <ClInclude Include="Include\Library\string.h" />
     <ClInclude Include="Include\Types.h" />

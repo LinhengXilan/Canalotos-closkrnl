@@ -1,7 +1,7 @@
 /**
  * @file Include/Version.h
  * @author LinhengXilan
- * @version 0.0.0.7
+ * @version 0.0.0.8
  * @date 2026-12-20
  */
 
@@ -15,7 +15,7 @@ namespace KernelVersion
     constexpr uint8 Major = 0;
     constexpr uint8 Minor = 0;
     constexpr uint8 Patch = 0;
-    constexpr uint8 Build = 7;
+    constexpr uint8 Build = 8;
 }
 
 #endif
