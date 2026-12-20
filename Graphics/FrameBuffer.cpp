@@ -1,11 +1,12 @@
 /**
  * @file Graphics/FrameBuffer.cpp
  * @author LinhengXilan
- * @version 0.0.0.6
- * @date 2026-12-19
+ * @version 0.0.0.7
+ * @date 2026-12-20
  */
 
 #include <Graphics/FrameBuffer.h>
+#include <Font.h>
 
 void FrameBuffer::Initialize(const GraphicsInfo& graphics)
 {
@@ -45,11 +46,11 @@ void FrameBuffer::DrawRect(uint32 x, uint32 y, uint32 width, uint32 height, uint
 		return;
 	}
 
-	if (width - x > mWidth)
+	if (width + x > mWidth)
 	{
 		width = mWidth - x;
 	}
-	if (height - y > mHeight)
+	if (height + y > mHeight)
 	{
 		height = mHeight - y;
 	}
@@ -61,6 +62,33 @@ void FrameBuffer::DrawRect(uint32 x, uint32 y, uint32 width, uint32 height, uint
 		{
 			uint32* row = mFrameBuffer + (y + i) * mStride;
 			row[x + j] = pixel;
+		}
+	}
+}
+
+void FrameBuffer::DrawChar(uint32 x, uint32 y, char8 c, uint32 foreground, uint32 background)
+{
+	const uint32 foreColor = RgbToPixel(foreground);
+	const uint32 backColor = RgbToPixel(background);
+	const uint8* font = Font8x16[static_cast<uint8>(c)];
+
+	for (uint32 i = 0; i < 16; i++)
+	{
+		uint32 dy = y + i;
+		if (dy >= mHeight)
+		{
+			break;
+		}
+		uint32 byte = font[i];
+		uint32* row = mFrameBuffer + dy * mStride;
+		for (uint32 j = 0; j < 8; j++)
+		{
+			uint32 dx = x + j;
+			if (dx >= mWidth)
+			{
+				break;
+			}
+			row[dx] = byte & (0x80u >> j) ? foreColor : backColor;
 		}
 	}
 }

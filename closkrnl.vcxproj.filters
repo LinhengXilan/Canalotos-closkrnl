@@ -24,6 +24,9 @@
     <ClCompile Include="Library\string.cpp">
       <Filter>头文件</Filter>
     </ClCompile>
+    <ClCompile Include="Font8x16.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Include\Types.h">
@@ -43,6 +46,9 @@
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="Include\Library\stddef.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Font.h">
       <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>
