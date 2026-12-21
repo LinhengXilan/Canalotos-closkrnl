@@ -1,8 +1,8 @@
 /**
  * @file Include/Graphics/TextConsole.h
  * @author LinhengXilan
- * @version 0.0.0.8
- * @date 2026-12-20
+ * @version 0.0.0.9
+ * @date 2026-12-21
  */
 
 #ifndef __GRAPHICS_TEXTCONSOLE_H__
@@ -12,6 +12,8 @@
 
 constexpr uint32 CONSOLE_FONT_WIDTH = 8;
 constexpr uint32 CONSOLE_FONT_HEIGHT = 16;
+constexpr uint32 CONSOLE_CURSOR_WIDTH = 2;
+constexpr uint32 CONSOLE_CURSOR_HEIGHT = 16;
 
 class TextConsole
 {
@@ -20,6 +22,8 @@ public:
 	void Clear();
 	void PutChar(char8 c);
 	void Print(const char8* text);
+	void DrawCursor();
+	void EraseCursor();
 
 private:
 	void Scroll();
@@ -32,6 +36,7 @@ private:
 	uint32 mCursorY;
 	uint32 mForeground;
 	uint32 mBackground;
+	bool oCursorVisiable;
 };
 
 #endif
