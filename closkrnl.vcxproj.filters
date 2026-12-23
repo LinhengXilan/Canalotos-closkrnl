@@ -30,6 +30,9 @@
     <ClCompile Include="Graphics\TextConsole.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="Logger.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Include\Types.h">
@@ -55,6 +58,9 @@
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="Include\Graphics\TextConsole.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Logger.h">
       <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>
