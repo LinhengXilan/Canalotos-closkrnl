@@ -1,8 +1,8 @@
 /**
  * @file Graphics/FrameBuffer.cpp
  * @author LinhengXilan
- * @version 0.0.0.8
- * @date 2026-12-20
+ * @version 0.0.0.11
+ * @date 2026-12-24
  */
 
 #include <Graphics/FrameBuffer.h>
@@ -56,11 +56,11 @@ void FrameBuffer::DrawRect(uint32 x, uint32 y, uint32 width, uint32 height, uint
 		return;
 	}
 
-	if (width + x > mWidth)
+	if (width > mWidth - x)
 	{
 		width = mWidth - x;
 	}
-	if (height + y > mHeight)
+	if (height > mHeight - y)
 	{
 		height = mHeight - y;
 	}
@@ -78,6 +78,11 @@ void FrameBuffer::DrawRect(uint32 x, uint32 y, uint32 width, uint32 height, uint
 
 void FrameBuffer::DrawChar(uint32 x, uint32 y, char8 c, uint32 foreground, uint32 background)
 {
+	if (x > mWidth || y > mHeight)
+	{
+		return;
+	}
+
 	const uint32 foreColor = RgbToPixel(foreground);
 	const uint32 backColor = RgbToPixel(background);
 	const uint8* font = Font8x16[static_cast<uint8>(c)];

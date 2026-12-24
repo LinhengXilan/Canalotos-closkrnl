@@ -1,8 +1,8 @@
 /**
  * @file KernelMain.cpp
  * @author LinhengXilan
- * @version 0.0.0.10
- * @date 2026-12-23
+ * @version 0.0.0.11
+ * @date 2026-12-24
  */
 
 #include <Boot/BootInfo.h>
@@ -15,10 +15,10 @@ int KernelMain(const BootInfo* bootInfo)
 {
 	DisableInterrupt();
 
-	FrameBuffer frameBuffer;
+	FrameBuffer frameBuffer{};
 	frameBuffer.Initialize(bootInfo->graphics);
 
-	TextConsole console;
+	TextConsole console{};
 	console.Initialize(frameBuffer, 0xFFFFFF, 0);
 	console.Clear();
 	console.Print("Hello Canalotos!\n");
@@ -30,6 +30,8 @@ int KernelMain(const BootInfo* bootInfo)
 	Logger::Log(LogLevel::Debug, "Debug");
 
 	console.Print("dec={} hex={} str={} c={} bool={}\n", 123, 0xDEADBEEF, "hello", 'A', true);
+	console.Print("hex={:x} upper={:X} bin={:b} oct={:o} pad={:08x}\n", 0xDEADBEEF, 0xDEADBEEF, 0b10101, 0755, 0x1A3);
+	console.Print("zero fill : {:08}; space fill : {:8}\n", -12345, -12345);
 
 
 	while (true)

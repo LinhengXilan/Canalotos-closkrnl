@@ -1,8 +1,8 @@
 /**
  * @file Graphics/TextConsole.cpp
  * @author LinhengXilan
- * @version 0.0.0.10
- * @date 2026-12-23
+ * @version 0.0.0.11
+ * @date 2026-12-24
  */
 
 #include <Graphics/TextConsole.h>
@@ -122,7 +122,7 @@ void TextConsole::EraseCursor()
 void TextConsole::Scroll()
 {
 	mFrameBuffer->ScrollUp(CONSOLE_FONT_HEIGHT);
-	mFrameBuffer->DrawRect(0, (mRows - 1) * CONSOLE_FONT_HEIGHT, mColumns * CONSOLE_FONT_WIDTH, CONSOLE_FONT_HEIGHT, mBackground);
+	mFrameBuffer->DrawRect(0, (mRows - 1) * CONSOLE_FONT_HEIGHT, mFrameBuffer->GetWidth(), mFrameBuffer->GetHeight() - (mRows - 1) * CONSOLE_FONT_HEIGHT, mBackground);
 	mCursorY = mRows - 1;
 }
 
@@ -131,97 +131,90 @@ void TextConsole::PrintFormat(const char8* format)
 	Print(format);
 }
 
-void TextConsole::PrintValue(bool value)
+void TextConsole::PrintValue(bool value, const FormatSpec& spec)
 {
 	Print(value ? "true" : "false");
 }
 
-void TextConsole::PrintValue(char8 value)
+void TextConsole::PrintValue(char8 value, const FormatSpec& spec)
 {
 	PutChar(value);
 }
 
-void TextConsole::PrintValue(const char8* value)
+void TextConsole::PrintValue(const char8* value, const FormatSpec& spec)
 {
 	Print(value == nullptr ? "(null)" : value);
 }
 
-void TextConsole::PrintValue(int8 value)
+void TextConsole::PrintValue(int8 value, const FormatSpec& spec)
 {
-	PrintInt(value);
+	PrintSigned(value, spec);
 }
 
-void TextConsole::PrintValue(int16 value)
+void TextConsole::PrintValue(int16 value, const FormatSpec& spec)
 {
-	PrintInt(value);
+	PrintSigned(value, spec);
 }
 
-void TextConsole::PrintValue(int32 value)
+void TextConsole::PrintValue(int32 value, const FormatSpec& spec)
 {
-	PrintInt(value);
+	PrintSigned(value, spec);
 }
 
-void TextConsole::PrintValue(int64 value)
+void TextConsole::PrintValue(int64 value, const FormatSpec& spec)
 {
-	PrintInt(value);
+	PrintSigned(value, spec);
 }
 
-void TextConsole::PrintValue(uint8 value)
+void TextConsole::PrintValue(uint8 value, const FormatSpec& spec)
 {
-	PrintUint(value);
+	PrintUint(value, spec);
 }
 
-void TextConsole::PrintValue(uint16 value)
+void TextConsole::PrintValue(uint16 value, const FormatSpec& spec)
 {
-	PrintUint(value);
+	PrintUint(value, spec);
 }
 
-void TextConsole::PrintValue(uint32 value)
+void TextConsole::PrintValue(uint32 value, const FormatSpec& spec)
 {
-	PrintUint(value);
+	PrintUint(value, spec);
 }
 
-void TextConsole::PrintValue(uint64 value)
+void TextConsole::PrintValue(uint64 value, const FormatSpec& spec)
 {
-	PrintUint(value);
+	PrintUint(value, spec);
 }
 
-void TextConsole::PrintValue(long value)
+void TextConsole::PrintValue(long value, const FormatSpec& spec)
 {
-	PrintInt(value);
+	PrintSigned(value, spec);
 }
 
-void TextConsole::PrintValue(unsigned long value)
+void TextConsole::PrintValue(unsigned long value, const FormatSpec& spec)
 {
-	PrintUint(value);
+	PrintUint(value, spec);
 }
 
-void TextConsole::PrintInt(int64 value)
+void TextConsole::PrintUint(uint64 value, const FormatSpec& spec)
 {
-	if (value < 0)
-	{
-		PutChar('-');
-		PrintUint(0 - static_cast<uint64>(value));
-	}
-	else
-	{
-		PrintUint(static_cast<uint64>(value));
-	}
-}
-
-void TextConsole::PrintUint(uint64 value)
-{
-	char8 buffer[20];          /* uint64 最大 20 位十进制 */
-	uint32 index = 0;
-
+	char8 buffer[64];          /* uint64 最大 20 位十进制 */
+	uint32 count = 0;
+	const char8* digits = "0123456789ABCDEF";
 	do
 	{
-		buffer[index++] = static_cast<char8>('0' + value % 10);
-		value /= 10;
+		buffer[count++] = digits[value % spec.base];
+		value /= spec.base;
 	} while (value != 0);
 
-	while (index > 0)
+	for (uint32 i = count; i < spec.width; i++)
 	{
-		PutChar(buffer[--index]);
+		PutChar(spec.fill);
+	}
+
+	while (count > 0)
+	{
+		PutChar(buffer[--count]);
+		
 	}
 }
